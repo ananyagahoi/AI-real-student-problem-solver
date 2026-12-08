@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PreferredLanguage {
+  EN
+  HI
+  HINGLISH
+}
+
+enum ProblemCategory {
+  CAMPUS_MAIN_ISSUES
+  ACADEMIC_PROBLEMS
+}
+
+enum UrgencyMode {
+  PANIC_MODE
+  DEEP_DIVE
+  QUICK_FIX
+}
+
+enum CampusStatus {
+  DRAFTED
+  SENT
+  RESOLVED
+}
+
+model User {
+  id                 String            @id @default(uuid()) @db.Uuid
+  name               String
+  email              String            @unique
+  password_hash      String
+  branch             String            @default("B.Tech CSE")
+  semester           String            @default("Sem 5")
+  roll_no            String            @default("")
+  hostel_block       String            @default("Hostel Block B")
+  preferred_language PreferredLanguage @default(EN)
+  created_at         DateTime          @default(now())
+  updated_at         DateTime          @updatedAt
+  queries            ProblemQuery[]
+
+  @@map("users")
+}
+
+model ProblemQuery {
+  id                  String            @id @default(uuid()) @db.Uuid
+  user_id             String?           @db.Uuid
+  user                User?             @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  category            ProblemCategory
+  urgency_mode        UrgencyMode
+  language            PreferredLanguage @default(EN)
+  description         String
+  image_url           String?
+  structured_solution Json
+  checklist_progress  Json              @default("{}")
+  status              CampusStatus      @default(DRAFTED)
+  normalized_topic    String
+  created_at          DateTime          @default(now())
+  updated_at          DateTime          @updatedAt
+
+  @@index([normalized_topic])
+  @@index([created_at])
+  @@map("problem_queries")
+}

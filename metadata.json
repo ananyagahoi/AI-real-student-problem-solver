@@ -1,0 +1,6 @@
+{
+  "name": "SolveSphere AI",
+  "description": "AI-powered university student workspace for academic problem-solving, exam prep, and campus issue resolution.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
